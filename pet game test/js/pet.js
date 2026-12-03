@@ -24,13 +24,16 @@ function updatePet() {
 // FEED YOUR PET
 function feedPet() {
 
+    increaseHunger(10);
     // Increase hunger by 10
 
+    increaseHappiness(5);
+    changeface("(ᵔᴥᵔ)");
     // Change the pet's face to:
     // (ᵔᴥᵔ) or any other appropriate emoji face
-
+ fedMessage("Yummy! Thank you for feeding me!");
     // Display a feeding message
-
+updatedisplay();
     // Update the game display
 }
 

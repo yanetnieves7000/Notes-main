@@ -39,10 +39,10 @@ header {
 }
 
 button {
-    /* Add padding */
+    padding: 10px 20px;
     /* Remove or style the border */
     /* Round the corners */
-    /* Change the cursor */
+    cursor: pointer; /* Change cursor on hover */
 }
 
 button:hover {
