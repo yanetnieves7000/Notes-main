@@ -13,14 +13,14 @@ header {
 
 .pet-container {
     background-color: #e0d0f0; /* Light purple background */
-    padding: 20px;
-    width: 300px;
+    padding: 30px;
+    width: 150px;
     border-radius: 10px;
 }
 
 .pet-screen {
     background-color:#5e468a;
-    padding: 20px;
+    padding: 30px;
     text-align: center;
 }
 
@@ -42,7 +42,7 @@ header {
 }
 
 button {
-    padding: 25px 35px;
+    padding: 20px 30px;
     /* Remove or style the border */
     /* Round the corners */
     cursor: pointer; /* Change cursor on hover */
