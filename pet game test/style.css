@@ -34,6 +34,9 @@ header {
 }
 
 .buttons {
+    button {
+        margin: 5px; /* Add spacing between buttons */
+    }
     /* Center the buttons */
     /* Add spacing between buttons */
 }
@@ -46,5 +49,6 @@ button {
 }
 
 button:hover {
+    background-color: #563975; /* Darker purple on hover */
     /* Change the button appearance on hover */
 }
