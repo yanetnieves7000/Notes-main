@@ -41,24 +41,28 @@ updatedisplay();
 // PLAY WITH YOUR PET
 function playPet() {
 
+    increaseHunger(5);
     // Increase hunger by 5
 
+    increaseHappiness(10);
     // Increase happiness by 10
-
+changeface("(✧ω✧)");
     // Change the pet's face to:
     // (✧ω✧) or any other appropriate emoji face
 
+    fedmessage("Thank You for playing with me! I'm having so much fun!");
     // Display a pet message
-
+updatedisplay();
     // Update the game display
 
 }
 
 // GIVE YOUR PET LOVE
 function lovePet() {
-
+increasehappiness(10);
     // Increase happiness by 10
 
+    changeface("(♥ω♥)");
     // Change the pet's face to:
     // (♥ω♥) or any other appropriate emoji face
 
@@ -68,11 +72,21 @@ function lovePet() {
 
 }
 
+// PET NAP TIME
+function napPet() {
+    increaseHunger(5);
+    increaseHappiness(10);
+    changeface("(～￣▽￣)～");
+    fedmessage("Zzz... I'm taking a nap...");
+    updatedisplay();
+}
+
 // CONNECT BUTTONS TO FUNCTIONS
 
 document.getElementById("feedBtn").addEventListener("click", feedPet);
 document.getElementById("playBtn").addEventListener("click", playPet);
 document.getElementById("loveBtn").addEventListener("click", lovePet);
+document.getElementById("napBtn").addEventListener("click", napPet);
 
 // DECREASE FOOD and LOVE OVER TIME
 setInterval(function () {
