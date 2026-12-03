@@ -1,6 +1,7 @@
 // PET STATS
 let hunger = 50;
 let happiness = 50;
+let gameIsOver = false;
 
 // PET ELEMENTS
 const petFace = document.getElementById("petFace");
@@ -8,6 +9,8 @@ const petMessage = document.getElementById("petMessage");
 
 const hungerDisplay = document.getElementById("hunger");
 const happinessDisplay = document.getElementById("happiness");
+const gameOverButton = document.getElementById("gameOverBtn");
+const actionButtons = document.querySelectorAll(".buttons button");
 
 
 // UPDATE THE GAME DISPLAY
@@ -17,6 +20,33 @@ function updatePet() {
 
     hungerDisplay.textContent = hunger;
     happinessDisplay.textContent = happiness;
+
+    if (hunger === 0 || happiness === 0) {
+        endGame();
+    }
+}
+
+function endGame() {
+    gameIsOver = true;
+    actionButtons.forEach(function (button) {
+        button.disabled = true;
+    });
+    changeFace("(×_×)");
+    setPetMessage("Game over! Mochi needs to rest.");
+    gameOverButton.hidden = false;
+}
+
+function restartGame() {
+    hunger = 50;
+    happiness = 50;
+    gameIsOver = false;
+    actionButtons.forEach(function (button) {
+        button.disabled = false;
+    });
+    changeFace("(ᵔᴥᵔ)");
+    setPetMessage("Hello! Let's play!");
+    gameOverButton.hidden = true;
+    updatePet();
 }
 
 function increaseHunger(amount) {
@@ -84,9 +114,14 @@ document.getElementById("feedBtn").addEventListener("click", feedPet);
 document.getElementById("playBtn").addEventListener("click", playPet);
 document.getElementById("loveBtn").addEventListener("click", lovePet);
 document.getElementById("napBtn").addEventListener("click", napPet);
+gameOverButton.addEventListener("click", restartGame);
 
 // DECREASE FOOD and LOVE OVER TIME
 setInterval(function () {
+    if (gameIsOver) {
+        return;
+    }
+
     decreaseHunger(1);
     if (hunger < 60) {
         decreaseHappiness(4);
