@@ -19,18 +19,18 @@ header {
 }
 
 .pet-screen {
-    background-color:#8755bd;
+    background-color:#5e468a;
     padding: 20px;
     text-align: center;
 }
 
 #petFace {
-    /* Increase the font size */
-    /* Add spacing */
+    font-size:30px;
+    letter-spacing: 10px;
 }
 
 .stats {
-    /* Add spacing */
+    gap: 10px;
 }
 
 .buttons {
