@@ -12,80 +12,70 @@ const happinessDisplay = document.getElementById("happiness");
 
 // UPDATE THE GAME DISPLAY
 function updatePet() {
-    
-    // Check if the hunger between 0 and 100
+    hunger = Math.max(0, Math.min(100, hunger));
+    happiness = Math.max(0, Math.min(100, happiness));
 
-    // Check if the happiness between 0 and 100
-    
     hungerDisplay.textContent = hunger;
     happinessDisplay.textContent = happiness;
 }
 
-// FEED YOUR PET
-function feedPet() {
-
-    increaseHunger(10);
-    // Increase hunger by 10
-
-    increaseHappiness(5);
-    changeface("(ᵔᴥᵔ)");
-    // Change the pet's face to:
-    // (ᵔᴥᵔ) or any other appropriate emoji face
- fedMessage("Yummy! Thank you for feeding me!");
-    // Display a feeding message
-updatePet();
-    // Update the game display
+function increaseHunger(amount) {
+    hunger += amount;
 }
 
+function decreaseHunger(amount) {
+    hunger -= amount;
+}
+
+function increaseHappiness(amount) {
+    happiness += amount;
+}
+
+function decreaseHappiness(amount) {
+    happiness -= amount;
+}
+
+function changeFace(face) {
+    petFace.textContent = face;
+}
+
+function setPetMessage(message) {
+    petMessage.textContent = message;
+}
+
+// FEED YOUR PET
+function feedPet() {
+    increaseHunger(10);
+    increaseHappiness(5);
+    changeFace("(ᵔᴥᵔ)");
+    setPetMessage("Yummy! Thank you for feeding me!");
+    updatePet();
+}
 
 // PLAY WITH YOUR PET
 function playPet() {
-
     increaseHunger(5);
-    // Increase hunger by 5
-
     increaseHappiness(10);
-    // Increase happiness by 10
-changeface("(✧ω✧)");
-    // Change the pet's face to:
-    // (✧ω✧) or any other appropriate emoji face
-
-    fedmessage("Thank You for playing with me! I'm having so much fun!");
-    // Display a pet message
-updatedisplay();
-    // Update the game display
-
+    changeFace("(✧ω✧)");
+    setPetMessage("Thank You for playing with me! I'm having so much fun!");
+    updatePet();
 }
 
 // GIVE YOUR PET LOVE
 function lovePet() {
-increasehappiness(10);
-    // Increase happiness by 10
-
-    changeface("(♥ω♥)");
-    // Change the pet's face to:
-    // (♥ω♥) or any other appropriate emoji face
-
-fedmessage("Aww! I love you too!");
-    // Display a pet message
-updatedisplay();
-    // Update the game display
-
+    increaseHappiness(10);
+    changeFace("(♥ω♥)");
+    setPetMessage("Aww! I love you too!");
+    updatePet();
 }
 
 // PET NAP TIME
 function napPet() {
     increaseHunger(5);
-    // Increase hunger by 5
     increaseHappiness(10);
-    // Increase happiness by 10
-    changeface("(-3-)zzZ");
-    // Change the pet's face to:
-    // (-3-)zzZ or any other appropriate emoji face
-    fedmessage("Zzz... I'm taking a nap...");
-    // Display a nap message
-    updatedisplay();
-    // Update the game display
+    changeFace("(-3-)zzZ");
+    setPetMessage("Zzz... I'm taking a nap...");
+    updatePet();
 }
 
 // CONNECT BUTTONS TO FUNCTIONS
@@ -97,13 +87,11 @@ document.getElementById("napBtn").addEventListener("click", napPet);
 
 // DECREASE FOOD and LOVE OVER TIME
 setInterval(function () {
-DecreaseHunger(1);
-    // Decreases hunger every second
-decreaseHappiness(1);
-    // Decrease happiness based on hunger
-updatedisplay();
-    // Update the display
-
+    decreaseHunger(1);
+    if (hunger < 20) {
+        decreaseHappiness(1);
+    }
+    updatePet();
 }, 1000);
 
 // START THE GAME
