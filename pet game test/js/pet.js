@@ -33,7 +33,7 @@ function feedPet() {
     // (ᵔᴥᵔ) or any other appropriate emoji face
  fedMessage("Yummy! Thank you for feeding me!");
     // Display a feeding message
-updatedisplay();
+updatePet();
     // Update the game display
 }
 

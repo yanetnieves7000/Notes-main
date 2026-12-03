@@ -30,19 +30,19 @@ header {
 }
 
 .stats {
-    gap: 10px;
+    gap: 25px;
 }
 
 .buttons {
     button {
-        margin: 5px; /* Add spacing between buttons */
+        margin: 10px; /* Add spacing between buttons */
     }
     /* Center the buttons */
     /* Add spacing between buttons */
 }
 
 button {
-    padding: 10px 20px;
+    padding: 25px 35px;
     /* Remove or style the border */
     /* Round the corners */
     cursor: pointer; /* Change cursor on hover */
