@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": ".."
+		},
+		{
+			"name": "yanetres",
+			"path": "../../../yanetres"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "Notes-main"
+	}
+}
