@@ -88,8 +88,8 @@ document.getElementById("napBtn").addEventListener("click", napPet);
 // DECREASE FOOD and LOVE OVER TIME
 setInterval(function () {
     decreaseHunger(1);
-    if (hunger < 20) {
-        decreaseHappiness(1);
+    if (hunger < 60) {
+        decreaseHappiness(4);
         if (happiness < 20) {
             changeFace("(=T_T=)");
             setPetMessage("I'm feeling sad and hungry...");
