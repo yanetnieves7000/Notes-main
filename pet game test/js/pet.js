@@ -47,7 +47,7 @@ function setPetMessage(message) {
 function feedPet() {
     increaseHunger(10);
     increaseHappiness(5);
-    changeFace("(ᵔᴥᵔ)");
+    changeFace("(=^･ω･^=)っ");
     setPetMessage("Yummy! Thank you for feeding me!");
     updatePet();
 }
@@ -56,7 +56,7 @@ function feedPet() {
 function playPet() {
     increaseHunger(5);
     increaseHappiness(10);
-    changeFace("(✧ω✧)");
+    changeFace("(=^･ω･^=)");
     setPetMessage("Thank You for playing with me! I'm having so much fun!");
     updatePet();
 }
@@ -64,7 +64,7 @@ function playPet() {
 // GIVE YOUR PET LOVE
 function lovePet() {
     increaseHappiness(10);
-    changeFace("(♥ω♥)");
+    changeFace("(ฅ^>⩊<^ ฅ)");
     setPetMessage("Aww! I love you too!");
     updatePet();
 }
@@ -73,7 +73,7 @@ function lovePet() {
 function napPet() {
     increaseHunger(5);
     increaseHappiness(10);
-    changeFace("(-3-)zzZ");
+    changeFace("₍^˵- ⩊ -˵^₎⟆");
     setPetMessage("Zzz... I'm taking a nap...");
     updatePet();
 }
@@ -90,6 +90,10 @@ setInterval(function () {
     decreaseHunger(1);
     if (hunger < 20) {
         decreaseHappiness(1);
+        if (happiness < 20) {
+            changeFace("(=T_T=)");
+            setPetMessage("I'm feeling sad and hungry...");
+        }
     }
     updatePet();
 }, 1000);
